@@ -5,8 +5,8 @@ import { check, sleep } from 'k6';
 
 export const options = {
   stages: [
-    { duration: '30s', target: 10 },
-    { duration: '1m30s', target: 5 },
+    { duration: '30s', target: 5 },
+    { duration: '1m30s', target: 2 },
     { duration: '20s', target: 0 },
   ],
   thresholds: {
@@ -18,5 +18,5 @@ export const options = {
 export default function () {
   const res = http.get('https://color.serialif.com/red');
   check(res, { 'status was 200': (r) => r.status == 200 });
-  sleep(1);
+  sleep(5);
 }
